@@ -1,7 +1,6 @@
 import java.util.Scanner;
 
 public class EmployeeManagementSystem {
-    // private & static only work on class members; every method shares one Scanner
     private static final Scanner scanner = new Scanner(System.in);
     static final String ADMIN_USERNAME = "admin";
     static final String EMPLOYEE_USERNAME = "employee";
@@ -9,8 +8,18 @@ public class EmployeeManagementSystem {
     static final String EMPLOYEE_PASSWORD = "456";
 
     public static void main(String[] args) {
-        // Run all functions in here
-        User currentUser = loginUser();
+        // Call functions in main()
+        Employee currentUser = loginUser();
+        MainMenu menu;
+
+        if (currentUser instanceof Admin) {
+            menu = new AdminMenu();
+        } else {
+            menu = new MainMenu();
+        }
+
+        menu.runMainMenu();
+
     }
 
     // Functions 
@@ -23,7 +32,7 @@ public class EmployeeManagementSystem {
         System.out.println("+----------------------------------------+");
     }
 
-    private static User loginUser() {
+    private static Employee loginUser() {
         printLoginPrompt();
 
         while (true){
@@ -37,12 +46,10 @@ public class EmployeeManagementSystem {
                     String password = scanner.nextLine();
 
                     if (username.equals(ADMIN_USERNAME) && password.equals(ADMIN_PASSWORD)){
-                        // update to admin subclass
-                        return new User();
+                        return new Admin();
 
                     } else if (username.equals(EMPLOYEE_USERNAME) && password.equals(EMPLOYEE_PASSWORD)){
-                        // update to employee subclass
-                        return new User();
+                        return new Employee();
 
                     } else {
                         System.out.println("Invalid password. Try again.");
