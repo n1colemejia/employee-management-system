@@ -23,9 +23,7 @@ public class AdminMenu extends MainMenu {
         return new AdminSearchMenu(this);
     }
 
-    // next:
-    // override printSearchMenu();
-    // overide printReportsMenu();
-    // printEditEmployeeDataMenu();
-    
+    @Override public AdminReportsMenu createReportsMenu() {
+        return new AdminReportsMenu(this);
+    }
 }
