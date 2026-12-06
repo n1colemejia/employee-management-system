@@ -2,6 +2,11 @@ import java.util.Scanner;
 
 public class MainMenu {
     private static final Scanner scanner = new Scanner(System.in);
+    Employee currentUser;
+
+    public MainMenu(Employee currentUser){
+        this.currentUser = currentUser;
+    }
 
     public void printMainMenu() {
         System.out.println("******************************************");
@@ -48,8 +53,12 @@ public class MainMenu {
                 searchMenu.runSearchMenu();
                 break;
             case "2":
-                // runReportsMenu();
-                System.out.println("Report menu here");
+                if (currentUser.isFullTime()) {
+                    ReportsMenu reportsMenu = createReportsMenu();
+                    reportsMenu.runReportsMenu();
+                } else {
+                    System.out.println("Access denied. Must be a full-time employee.");
+                }
                 break;
             default:
                 System.out.println("Invalid choice. Please try again.");
@@ -60,10 +69,7 @@ public class MainMenu {
         return new SearchMenu(this);
     }
 
-    // public void printReportsMenu() {}
-
-    // public void runReportsMenu() {
-    //     printReportsMenu();
-    //     printGeneralMenuFooter();
-    // }
+    public ReportsMenu createReportsMenu() {
+        return new ReportsMenu(this);
+    }
 }

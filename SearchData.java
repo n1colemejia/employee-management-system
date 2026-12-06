@@ -1,7 +1,7 @@
 import java.sql.*;
 
 public class SearchData {
-    private static final String url = "jdbc:mysql://localhost:3306/employeeData";
+    private static final String url = "jdbc:mysql://localhost:3306/EmployeeData3";
     private static final String user = "root";
     private static final String password = "";
 
@@ -41,6 +41,4 @@ public class SearchData {
             System.out.println("ERROR " + e.getLocalizedMessage());
         } 
     }
-
-
 }

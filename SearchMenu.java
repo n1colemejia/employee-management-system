@@ -30,8 +30,6 @@ public class SearchMenu {
         }
     }
 
-    // potential refactor: ask for input then,
-    // call one function for searchBy...() that runs the loop & askSearchAgain()
     public void handleSearchMenuChoice(String choice) {
         boolean searchAgain;
         switch (choice) {
@@ -95,5 +93,4 @@ public class SearchMenu {
             System.out.println("Invalid answer. Please try again.");
         }
     }
-
 }

@@ -1,4 +1,3 @@
-
 import java.util.Scanner;
 
 public class EmployeeManagementSystem {
@@ -14,13 +13,12 @@ public class EmployeeManagementSystem {
         MainMenu menu;
 
         if (currentUser instanceof Admin) {
-            menu = new AdminMenu();
+            menu = new AdminMenu(currentUser);
         } else {
-            menu = new MainMenu();
+            menu = new MainMenu(currentUser);
         }
 
         menu.runMainMenu();
-
     }
 
     // Functions 
@@ -47,10 +45,10 @@ public class EmployeeManagementSystem {
                     String password = scanner.nextLine();
 
                     if (username.equals(ADMIN_USERNAME) && password.equals(ADMIN_PASSWORD)){
-                        return new Admin();
+                        return new Admin(1, true);
 
                     } else if (username.equals(EMPLOYEE_USERNAME) && password.equals(EMPLOYEE_PASSWORD)){
-                        return new Employee();
+                        return new Employee(1, true);
 
                     } else {
                         System.out.println("Invalid password. Try again.");

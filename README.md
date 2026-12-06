@@ -17,10 +17,10 @@ This project was developed for use of my local MySQL database, employeeData. The
 - Note: The file creates the tables and fills them with sample data
 
 ## Credentials
-- Change MySQL values in `SearchData.java`
+- Change MySQL values in `SearchData.java` and `ReportsData.java`
 - Needed:
   - Host and port: `localhost:3306`
-  - Database name: `employeeData`
+  - Database name: `EmployeeData3`
   - Your MySQL username and password
 
 ## How to run

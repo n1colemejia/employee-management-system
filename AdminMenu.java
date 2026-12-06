@@ -1,4 +1,8 @@
 public class AdminMenu extends MainMenu {
+    public AdminMenu(Employee currentUser) {
+        super(currentUser);
+    }
+
     @Override public void printMainMenu() {
         super.printMainMenu();
         System.out.println("| 3. Edit employee data                  |");
