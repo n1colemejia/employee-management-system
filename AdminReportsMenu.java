@@ -1,7 +1,4 @@
-import java.util.Scanner;
-
 public class AdminReportsMenu extends ReportsMenu {
-        private static final Scanner scanner = new Scanner(System.in);
 
     public AdminReportsMenu(MainMenu mainMenu) {
         super(mainMenu);
@@ -19,18 +16,18 @@ public class AdminReportsMenu extends ReportsMenu {
             case "3":
             {
                 System.out.print("Enter year (YYYY): ");
-                int year = Integer.parseInt(scanner.nextLine().trim());
+                int year = Integer.parseInt(MainMenu.scanner.nextLine().trim());
                 System.out.print("Enter month (MM): ");
-                int month = Integer.parseInt(scanner.nextLine().trim());
+                int month = Integer.parseInt(MainMenu.scanner.nextLine().trim());
                 ReportsData.printTotalPayByJobTitle(year, month);
                 break;
             }
             case "4":
             {
                 System.out.print("Enter year (YYYY): ");
-                int year = Integer.parseInt(scanner.nextLine().trim());
+                int year = Integer.parseInt(MainMenu.scanner.nextLine().trim());
                 System.out.print("Enter month (MM): ");
-                int month = Integer.parseInt(scanner.nextLine().trim());
+                int month = Integer.parseInt(MainMenu.scanner.nextLine().trim());
                 ReportsData.printTotalPayByDivision(year, month);
                 break;
             }

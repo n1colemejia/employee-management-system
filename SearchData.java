@@ -34,7 +34,7 @@ public class SearchData {
             }
 
             if (!found) {
-                System.out.println("No results found.");
+                System.out.println("\nNo results found.");
             }           
 
         } catch (Exception e) {

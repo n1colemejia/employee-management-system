@@ -37,13 +37,12 @@ public class AdminMenu extends MainMenu {
             System.out.println("| 2. Edit employee                       |");
             System.out.println("| 3. Print employee                      |");
             System.out.println("| 4. Delete employee                     |");
-            System.out.println("| B. Back to main menu                   |");
 
             printGeneralMenuFooter();
 
             String choice = scanner.nextLine().trim();
 
-            switch (choice.toUpperCase()) {
+            switch (choice) {
                 case "1":
                     createEmployee();
                     break;
@@ -56,7 +55,7 @@ public class AdminMenu extends MainMenu {
                 case "4":
                     deleteEmployee();
                     break;
-                case "B":
+                case "0":
                     return;
                 default:
                     System.out.println("Invalid choice. Please try again.");
@@ -136,13 +135,13 @@ public class AdminMenu extends MainMenu {
                 System.out.println("| 4. Hire date                           |");
                 System.out.println("| 5. Salary                              |");
                 System.out.println("| 6. SSN                                 |");
-                System.out.println("| B. Back                                |");
+                System.out.println("| 0. Back                                |");
 
                 printGeneralMenuFooter();
 
                 String field = scanner.nextLine().trim();
 
-                if (field.equalsIgnoreCase("B")) {
+                if (field.equals("0")) {
                     return;
                 }
 

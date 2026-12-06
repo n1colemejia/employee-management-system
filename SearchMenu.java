@@ -1,7 +1,4 @@
-import java.util.Scanner;
-
 public class SearchMenu {
-    private static final Scanner scanner = new Scanner(System.in);
     MainMenu mainMenu;
 
     public SearchMenu(MainMenu mainMenu) {
@@ -16,7 +13,6 @@ public class SearchMenu {
         System.out.println("| 1. Search by name                      |");
         System.out.println("| 2. Search by DOB                       |");
         System.out.println("| 3. Search by employee id               |");
-        System.out.println("| 4. Back to main menu                   |");
     }
 
     public void runSearchMenu() {
@@ -24,8 +20,8 @@ public class SearchMenu {
             printSearchMenu();
             mainMenu.printGeneralMenuFooter();
 
-            String choice = scanner.nextLine().trim();
-            if (choice.equals("4")) break;
+            String choice = MainMenu.scanner.nextLine().trim();
+            if (choice.equals("0")) break;
             handleSearchMenuChoice(choice);
         }
     }
@@ -36,7 +32,7 @@ public class SearchMenu {
             case "1":
                 while (true) {
                     System.out.print("Enter first and last name: ");
-                    String name = scanner.nextLine().trim();
+                    String name = MainMenu.scanner.nextLine().trim();
                     String sqlCommand = 
                                     "SELECT empID, Fname, Lname, email, HireDate "+
                                     "FROM employees "+
@@ -49,7 +45,7 @@ public class SearchMenu {
             case "2":
                 while (true) {
                     System.out.print("Enter DOB (MM/DD/YY): ");
-                    String dob = scanner.nextLine().trim();
+                    String dob = MainMenu.scanner.nextLine().trim();
                     String sqlCommand = 
                                     "SELECT employees.empID, Fname, Lname, email, HireDate "+
                                     "FROM employees "+
@@ -63,7 +59,7 @@ public class SearchMenu {
             case "3":
                 while (true) {
                     System.out.print("Enter employee id: ");
-                    String empid = scanner.nextLine().trim();
+                    String empid = MainMenu.scanner.nextLine().trim();
                     String sqlCommand = 
                                     "SELECT empID, Fname, Lname, email, HireDate "+
                                     "FROM employees "+
@@ -81,7 +77,7 @@ public class SearchMenu {
     public boolean askSearchAgain() {
         while (true) {
             System.out.print("\nSearch again? (Y/N) ");
-            String answer = scanner.nextLine().trim();
+            String answer = MainMenu.scanner.nextLine().trim();
             System.out.println();
 
             if (answer.equalsIgnoreCase("Y")) {

@@ -28,7 +28,7 @@ public class ReportsData {
                 String payDate = resultSet.getString("pay_date");
                 double earnings = resultSet.getDouble("earnings"); 
 
-                System.out.printf("%-12s %,12.2f%n", payDate, earnings);
+                System.out.printf("%-12s $%-12.2f%n", payDate, earnings);
             }
 
             if (!found) {
@@ -85,7 +85,7 @@ public class ReportsData {
     public static void printTotalPayByJobTitle(int year, int month) {
         String sqlCommand = "SELECT job_titles.job_title, SUM(payroll.earnings) AS total_pay "+
                             "FROM payroll "+
-                            "JOIN employee_job_titles ON payroll.empid = employee_job_titles.empid "+
+                            "JOIN employee_job_titles ON payroll.empID = employee_job_titles.empID "+
                             "JOIN job_titles ON employee_job_titles.job_title_id = job_titles.job_title_id "+
                             "WHERE YEAR(payroll.pay_date) = ? AND MONTH(payroll.pay_date) = ? "+
                             "GROUP BY job_titles.job_title "+
@@ -124,7 +124,7 @@ public class ReportsData {
     public static void printTotalPayByDivision(int year, int month) {
         String sqlCommand = "SELECT division.Name, SUM(payroll.earnings) AS total_pay "+
                             "FROM payroll "+
-                            "JOIN employee_division ON payroll.empid = employee_division.empid  "+
+                            "JOIN employee_division ON payroll.empID = employee_division.empID  "+
                             "JOIN division ON employee_division.div_ID = division.ID "+
                             "WHERE YEAR(payroll.pay_date) = ? AND MONTH(payroll.pay_date) = ? "+
                             "GROUP BY division.Name "+
@@ -161,9 +161,9 @@ public class ReportsData {
     }
 
     public static void printEmployeesByJobTitle() {
-        String sqlCommand = "SELECT job_titles.job_title, employees.empid, employees.Fname, employees.Lname "+ 
+        String sqlCommand = "SELECT job_titles.job_title, employees.empID, employees.Fname, employees.Lname "+ 
                             "FROM employees "+
-                            "JOIN employee_job_titles ON employees.empid = employee_job_titles.empid "+ 
+                            "JOIN employee_job_titles ON employees.empID = employee_job_titles.empID "+ 
                             "JOIN job_titles ON employee_job_titles.job_title_id = job_titles.job_title_id "+
                             "ORDER BY job_titles.job_title, employees.Lname ";
 

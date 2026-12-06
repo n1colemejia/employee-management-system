@@ -26,6 +26,7 @@ public class MainMenu {
     }
 
     public void printGeneralMenuFooter() {
+        System.out.println("| 0. Back to main menu                   |");
         System.out.println("+----------------------------------------+");
         System.out.print("Enter your choice: ");
     }

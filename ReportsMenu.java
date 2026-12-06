@@ -1,7 +1,4 @@
-import java.util.Scanner;
-
 public class ReportsMenu {
-    private static final Scanner scanner = new Scanner(System.in);
     MainMenu mainMenu;
 
     public ReportsMenu(MainMenu mainMenu) {
@@ -21,10 +18,9 @@ public class ReportsMenu {
     public void runReportsMenu() {
          while (true) {
             printReportsMenu();
-            System.out.println("| 0. Back to main menu                   |");
             mainMenu.printGeneralMenuFooter();
 
-            String choice = scanner.nextLine().trim();
+            String choice = MainMenu.scanner.nextLine().trim();
             if (choice.equals("0")) break;
             handleReportsMenuChoice(choice);
         }
@@ -38,9 +34,9 @@ public class ReportsMenu {
                 break;
             case "2":
                 System.out.print("Start date (YYYY-MM-DD): ");
-                String startDate = scanner.nextLine().trim();
-                System.out.print("End date (YYYY-DD-MM): ");
-                String endDate = scanner.nextLine().trim();
+                String startDate = MainMenu.scanner.nextLine().trim();
+                System.out.print("End date (YYYY-MM-DD): ");
+                String endDate = MainMenu.scanner.nextLine().trim();
                 ReportsData.printNewHires(startDate, endDate);
                 break;
             default:
