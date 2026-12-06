@@ -135,7 +135,6 @@ public class AdminMenu extends MainMenu {
                 System.out.println("| 4. Hire date                           |");
                 System.out.println("| 5. Salary                              |");
                 System.out.println("| 6. SSN                                 |");
-                System.out.println("| 0. Back                                |");
 
                 printGeneralMenuFooter();
 
