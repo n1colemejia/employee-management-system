@@ -1,4 +1,6 @@
 *.class
 .idea/
 out/
-.vscode/
+.vscode/*
+!.vscode/launch.json
+.env

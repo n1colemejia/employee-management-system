@@ -11,17 +11,16 @@ Project for CS 3350: Software Development at GSU. A console system with admin / 
 - TODO set class path for Terminal users:
 
 ## Sample database setup
-This project was developed for use of my local MySQL database, employeeData. The SQL file added is a sample copy for others to run the project themselves:
-- Sample data is in sample-database/sampleEmployeeData.sql (TODO: DOB empID fix)
-- TODO: Steps to load file:
-- Note: The file creates the tables and fills them with sample data
+- Load sample-database/sampleEmployeeData.sql in DBeaver
+- Run script on a connection
+- Add your personal database credentials (see next section)
 
 ## Credentials
-- Change MySQL values in `SearchData.java` and `ReportsData.java`
-- Needed:
-  - Host and port: `localhost:3306`
-  - Database name: `EmployeeData3`
-  - Your MySQL username and password
+- The database connection reads three variables: 
+  - DATABASE_URL
+  - DATABASE_USERNAME
+  - DATABASE_PASSWORD
+- Copy the .env.example contents and save your own password
 
 ## How to run
 - Run `EmployeeManagementSystem.java` where `main()` exists

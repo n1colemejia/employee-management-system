@@ -1,17 +1,13 @@
 import java.sql.*;
 
 public class ReportsData {
-    private static final String url = "jdbc:mysql://localhost:3306/EmployeeData3";
-    private static final String user = "root";
-    private static final String password = "";
-
     public static void printPayHistory(int empid) {
         String sqlCommand = "SELECT pay_date, earnings "+
                             "FROM payroll "+
                             "WHERE empID = ? "+
                             "ORDER BY pay_date DESC";
         
-        try (Connection myConn = DriverManager.getConnection(url, user, password)) {
+        try (Connection myConn = Database.getConnection()) {
             PreparedStatement statement = myConn.prepareStatement(sqlCommand);
             statement.setInt(1, empid);
             ResultSet resultSet = statement.executeQuery();
@@ -47,7 +43,7 @@ public class ReportsData {
                             "BETWEEN ? AND ? "+
                             "ORDER BY HireDate ";
 
-        try (Connection myConn = DriverManager.getConnection(url, user, password)) {
+        try (Connection myConn = Database.getConnection()) {
             PreparedStatement statement = myConn.prepareStatement(sqlCommand);
             statement.setString(1, startDate);
             statement.setString(2, endDate);
@@ -91,7 +87,7 @@ public class ReportsData {
                             "GROUP BY job_titles.job_title "+
                             "ORDER BY total_pay DESC";
 
-        try (Connection myConn = DriverManager.getConnection(url, user, password)) {
+        try (Connection myConn = Database.getConnection()) {
             PreparedStatement statement = myConn.prepareStatement(sqlCommand);
             statement.setInt(1, year);
             statement.setInt(2, month);
@@ -130,7 +126,7 @@ public class ReportsData {
                             "GROUP BY division.Name "+
                             "ORDER BY total_pay DESC";
 
-        try (Connection myConn = DriverManager.getConnection(url, user, password)) {
+        try (Connection myConn = Database.getConnection()) {
             PreparedStatement statement = myConn.prepareStatement(sqlCommand);
             statement.setInt(1, year);
             statement.setInt(2, month);
@@ -167,7 +163,7 @@ public class ReportsData {
                             "JOIN job_titles ON employee_job_titles.job_title_id = job_titles.job_title_id "+
                             "ORDER BY job_titles.job_title, employees.Lname ";
 
-        try (Connection myConn = DriverManager.getConnection(url, user, password)) {
+        try (Connection myConn = Database.getConnection()) {
             PreparedStatement statement = myConn.prepareStatement(sqlCommand);
             ResultSet resultSet = statement.executeQuery();
 

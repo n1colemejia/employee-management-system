@@ -1,14 +1,10 @@
 import java.sql.*;
 
 public class SearchData {
-    private static final String url = "jdbc:mysql://localhost:3306/EmployeeData3";
-    private static final String user = "root";
-    private static final String password = "";
-
     public static void getData(String sqlCommand, String searchValue) {
         System.out.printf("\n<<< Searching for %s >>>\n\n", searchValue);
 
-        try (Connection myConn = DriverManager.getConnection(url, user, password)) {
+        try (Connection myConn = Database.getConnection()) {
             PreparedStatement statement = myConn.prepareStatement(sqlCommand);
             statement.setString(1, searchValue);
             ResultSet resultSet = statement.executeQuery();

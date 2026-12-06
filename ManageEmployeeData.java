@@ -1,18 +1,12 @@
 import java.sql.*;
 
 public class ManageEmployeeData {
-
-    // Database connection information
-    private static final String url = "jdbc:mysql://localhost:3306/employeeData";
-    private static final String user = "root";
-    private static final String password = System.getenv("DB_PASSWORD");
-
     // Check if the employee exists
     public static boolean employeeExists(int empid) throws SQLException {
 
         String sql = "SELECT empID FROM employees WHERE empID = ?";
 
-        try (Connection myConn = DriverManager.getConnection(url, user, password);
+        try (Connection myConn = Database.getConnection();
              PreparedStatement statement = myConn.prepareStatement(sql)) {
 
             statement.setInt(1, empid);
@@ -28,7 +22,7 @@ public class ManageEmployeeData {
 
         String sql = "DELETE FROM employees WHERE empID = ?";
 
-        try (Connection myConn = DriverManager.getConnection(url, user, password);
+        try (Connection myConn = Database.getConnection();
              PreparedStatement statement = myConn.prepareStatement(sql)) {
 
             statement.setInt(1, empid);
@@ -45,7 +39,7 @@ public class ManageEmployeeData {
         String sql = "INSERT INTO employees (Fname, Lname, email, HireDate, Salary, SSN) "
                    + "VALUES (?, ?, ?, ?, ?, ?)";
 
-        try (Connection myConn = DriverManager.getConnection(url, user, password);
+        try (Connection myConn = Database.getConnection();
              PreparedStatement statement = myConn.prepareStatement(
                      sql, Statement.RETURN_GENERATED_KEYS)) {
 
@@ -74,7 +68,7 @@ public class ManageEmployeeData {
 
         String sql = "SELECT * FROM employees WHERE empID = ?";
 
-        try (Connection myConn = DriverManager.getConnection(url, user, password);
+        try (Connection myConn = Database.getConnection();
              PreparedStatement statement = myConn.prepareStatement(sql)) {
 
             statement.setInt(1, empid);
@@ -142,7 +136,7 @@ public class ManageEmployeeData {
 
         String sql = "UPDATE employees SET " + column + " = ? WHERE empID = ?";
 
-        try (Connection myConn = DriverManager.getConnection(url, user, password);
+        try (Connection myConn = Database.getConnection();
              PreparedStatement statement = myConn.prepareStatement(sql)) {
 
             if (column.equals("Salary")) {
