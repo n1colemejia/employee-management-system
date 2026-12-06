@@ -23,6 +23,10 @@ public class AdminMenu extends MainMenu {
         return new AdminSearchMenu(this);
     }
 
+    @Override public AdminReportsMenu createReportsMenu() {
+        return new AdminReportsMenu(this);
+    }
+
     // Display employee management options
     public void runEditEmployeeDataMenu() {
         while (true) {

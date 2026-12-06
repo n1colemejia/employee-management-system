@@ -15,16 +15,17 @@ public class ReportsMenu {
         System.out.println("+----------------------------------------+");
         System.out.println("| 1. Pay statement history               |");
         System.out.println("| 2. New hires in date range             |");
-        System.out.println("| 3. Back to main menu                   |");
+        
     }
 
     public void runReportsMenu() {
          while (true) {
             printReportsMenu();
+            System.out.println("| 0. Back to main menu                   |");
             mainMenu.printGeneralMenuFooter();
 
             String choice = scanner.nextLine().trim();
-            if (choice.equals("3")) break;
+            if (choice.equals("0")) break;
             handleReportsMenuChoice(choice);
         }
     }
