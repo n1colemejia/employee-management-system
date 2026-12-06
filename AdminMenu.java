@@ -4,14 +4,24 @@ public class AdminMenu extends MainMenu {
         System.out.println("| 3. Edit employee data                  |");
     }
 
-    @Override public void handleMenuChoice(String choice){
+    @Override public void handleMainMenuChoice(String choice){
          switch (choice) {
             case "3":
                 // printEditEmployeeDataMenu();
                 System.out.println("Edit employee data menu here");
                 break;
             default:
-                super.handleMenuChoice(choice);;
+                super.handleMainMenuChoice(choice);;
             }
     }
+
+    @Override public AdminSearchMenu createSearchMenu() {
+        return new AdminSearchMenu(this);
+    }
+
+    // next:
+    // override printSearchMenu();
+    // overide printReportsMenu();
+    // printEditEmployeeDataMenu();
+    
 }
