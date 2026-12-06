@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
 public class MainMenu {
-    private static final Scanner scanner = new Scanner(System.in);
+    protected static final Scanner scanner = new Scanner(System.in);
     Employee currentUser;
 
     public MainMenu(Employee currentUser){
