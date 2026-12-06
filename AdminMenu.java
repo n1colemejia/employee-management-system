@@ -44,10 +44,10 @@ public class AdminMenu extends MainMenu {
                     createEmployee();
                     break;
                 case "2":
-                    System.out.println("Edit employee");
+                    editEmployee();
                     break;
                 case "3":
-                    System.out.println("Print employee");
+                    printEmployee();
                     break;
                 case "4":
                     deleteEmployee();
@@ -105,6 +105,136 @@ public class AdminMenu extends MainMenu {
 
         } catch (IllegalArgumentException e) {
             System.out.println("Invalid salary or date format.");
+        } catch (Exception e) {
+            System.out.println("ERROR: " + e.getMessage());
+        }
+    }
+
+    // Edit an existing employee
+    public void editEmployee() {
+        try {
+            System.out.print("Enter employee ID: ");
+            int empid = Integer.parseInt(scanner.nextLine().trim());
+
+            // Show current employee information
+            if (!ManageEmployeeData.printEmployee(empid)) {
+                System.out.println("Employee not found.");
+                return;
+            }
+
+            while (true) {
+                System.out.println("+----------------------------------------+");
+                System.out.println("|          Edit Employee Data            |");
+                System.out.println("+----------------------------------------+");
+                System.out.println("| 1. First name                          |");
+                System.out.println("| 2. Last name                           |");
+                System.out.println("| 3. Email                               |");
+                System.out.println("| 4. Hire date                           |");
+                System.out.println("| 5. Salary                              |");
+                System.out.println("| 6. SSN                                 |");
+                System.out.println("| B. Back                                |");
+
+                printGeneralMenuFooter();
+
+                String field = scanner.nextLine().trim();
+
+                if (field.equalsIgnoreCase("B")) {
+                    return;
+                }
+
+                if (!field.matches("[1-6]")) {
+                    System.out.println("Invalid choice.");
+                    continue;
+                }
+
+                if (field.equals("4")) {
+                    System.out.print("Enter new hire date (YYYY-MM-DD): ");
+                } else {
+                    System.out.print("Enter new value: ");
+                }
+
+                String newValue = scanner.nextLine().trim();
+
+                // Check the new information
+                if (newValue.isEmpty()) {
+                    System.out.println("Value cannot be empty.");
+                    continue;
+                }
+
+                if (field.equals("3") && !newValue.contains("@")) {
+                    System.out.println("Invalid email address.");
+                    continue;
+                }
+
+                if (field.equals("5")) {
+                    try {
+                        java.math.BigDecimal salary =
+                                new java.math.BigDecimal(newValue);
+
+                        if (salary.signum() < 0
+                                || salary.compareTo(
+                                new java.math.BigDecimal("99999999.99")) > 0
+                                || salary.stripTrailingZeros().scale() > 2) {
+                            System.out.println("Invalid salary amount.");
+                            continue;
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid salary amount.");
+                        continue;
+                    }
+                }
+
+                if (field.equals("4")) {
+                    try {
+                        java.time.LocalDate.parse(newValue);
+                    } catch (java.time.format.DateTimeParseException e) {
+                        System.out.println("Invalid date format.");
+                        continue;
+                    }
+                }
+
+                if (field.equals("6")
+                        && !newValue.matches("\\d{3}-\\d{2}-\\d{4}")) {
+                    System.out.println("Invalid SSN format. Use XXX-XX-XXXX.");
+                    continue;
+                }
+
+                // Confirm before saving changes
+                System.out.print("Save these changes? (Y/N): ");
+                String confirm = scanner.nextLine().trim();
+
+                if (!confirm.equalsIgnoreCase("Y")) {
+                    System.out.println("Changes canceled.");
+                    continue;
+                }
+
+                if (ManageEmployeeData.editEmployee(empid, field, newValue)) {
+                    System.out.println("Employee updated successfully.");
+                    ManageEmployeeData.printEmployee(empid);
+                } else {
+                    System.out.println("No employee record was updated.");
+                }
+            }
+
+        } catch (NumberFormatException e) {
+            System.out.println("Please enter a valid employee ID.");
+        } catch (Exception e) {
+            System.out.println("ERROR: " + e.getMessage());
+        }
+    }
+
+    // Print individual employee information
+    public void printEmployee() {
+        try {
+            System.out.print("Enter employee ID: ");
+            int empid = Integer.parseInt(scanner.nextLine().trim());
+
+            if (!ManageEmployeeData.printEmployee(empid)) {
+                System.out.println("Employee not found.");
+            }
+
+        } catch (NumberFormatException e) {
+            System.out.println("Please enter a valid employee ID.");
         } catch (Exception e) {
             System.out.println("ERROR: " + e.getMessage());
         }
