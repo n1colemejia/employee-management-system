@@ -8,16 +8,15 @@ Project for CS 3350: Software Development at GSU. A console system with admin / 
 ## Driver setup
 - JAR is in `/lib` which VS Code picks up automatically
 - IDEs other than VS Code: need to add JAR manually
-- TODO set class path for Terminal users:
 
 ## Sample database setup
-- Load sample-database/sampleEmployeeData.sql in DBeaver
-- Run script on a connection
+- Connect to your mySQl server 
+- Run sample-database/sampleEmployeeData.sql in your SQL Editor
 - Add your personal database credentials (see next section)
 
 ## Credentials
 - The database connection reads three variables: 
-  - DATABASE_URL
+  - DATABASE_URL (provided)
   - DATABASE_USERNAME
   - DATABASE_PASSWORD
 - Copy the .env.example contents and save your own password
