@@ -66,7 +66,7 @@ public class AdminSearchMenu extends SearchMenu {
                     SearchData.getData(sqlCommand, dob);
                     ((AdminMenu) mainMenu).editEmployee();
                     editAgain = askEditAgain();
-                    if (editAgain) break;
+                    if (!editAgain) break;
                 }
                 break;
             case "3":
