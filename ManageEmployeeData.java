@@ -152,4 +152,26 @@ public class ManageEmployeeData {
             return statement.executeUpdate() > 0;
         }
     }
+    
+    public static int updateSalariesBelowAmount(
+            java.math.BigDecimal percentage,
+            java.math.BigDecimal salaryLimit) throws SQLException {
+
+        String sql = "Update employees " +
+                     "SET Salary = ROUND(Salary * (1 + ?), 2) " +
+                     "WHERE Salary < ?";
+
+        try (Connection myConn = Database.getConnection();
+             PreparedStatement statement = myConn.prepareStatement(sql)) {
+
+            java.math.BigDecimal multiplier = percentage.movePointLeft(2);
+
+            statement.setBigDecimal(1, multiplier);
+            statement.setBigDecimal(2, salaryLimit);
+
+            return statement.executeUpdate();
+        }
+    }
 }
+    
+
