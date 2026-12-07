@@ -37,6 +37,7 @@ public class AdminMenu extends MainMenu {
             System.out.println("| 2. Edit employee                       |");
             System.out.println("| 3. Print employee                      |");
             System.out.println("| 4. Delete employee                     |");
+            System.out.println("| 5. Update salaries                     | ");
 
             printGeneralMenuFooter();
 
@@ -54,6 +55,9 @@ public class AdminMenu extends MainMenu {
                     break;
                 case "4":
                     deleteEmployee();
+                    break;
+                case "5":
+                    updateEmployeeSalaries();
                     break;
                 case "0":
                     return;
@@ -273,6 +277,50 @@ public class AdminMenu extends MainMenu {
             System.out.println("Please enter a valid employee ID.");
         } catch (Exception e) {
             System.out.println("ERROR: " + e.getMessage());
+        }
+    }
+    // Update salaries for employees below a specified amount
+    public void updateEmployeeSalaries() {
+        try {
+            System.out.println("\n--- Update Employee Salaries ---");
+
+
+            System.out.print("Enter raise percentage: ");
+            java.math.BigDecimal percentage =
+                    new java.math.BigDecimal(scanner.nextLine().trim());
+
+            System.out.print("Enter salary threshold: ");
+            java.math.BigDecimal salaryLimit =
+                    new java.math.BigDecimal(scanner.nextLine().trim());
+
+            if (percentage.signum() <= 0 || salaryLimit.signum() < 0) {
+                System.out.println("Invalid percentage or salary amount.");
+                return;
+            }
+
+            System.out.printf(
+                    "Give employees earning less than $%.2f a %.2f%% raise? (Y/N): ",
+                    salaryLimit, percentage
+            );
+
+            String confirm = scanner.nextLine().trim();
+
+            if (!confirm.equalsIgnoreCase("Y")) {
+                System.out.println("Salary updates canceled.");
+                return;
+            }
+
+            int updated = ManageEmployeeData.updateSalariesBelowAmount(
+                    percentage, salaryLimit
+            );
+
+            System.out.println("\nSalary update completed.");
+            System.out.println("Employees updated: " + updated);
+
+        } catch (NumberFormatException e) {
+        System.out.println("Please enter valid numerical values.");
+        } catch (Exception e) {
+        System.out.println("ERROR: " + e.getMessage());
         }
     }
 }
